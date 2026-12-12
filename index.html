@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Cloud PC</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #111; color: #fff; font-family: sans-serif; }
+    iframe { width: 100%; height: 100%; border: none; display: none; }
+    #status { display: flex; justify-content: center; align-items: center; height: 100%; font-size: 18px; text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div id="status">ক্লাউড পিসি বন্ধ আছে... চালু করতে Kaggle নোটবুক রান করুন।</div>
+  <iframe id="pc-screen"></iframe>
+
+  <script>
+    fetch('https://githubusercontent.com' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        if (data.url) {
+          document.getElementById('status').style.display = 'none';
+          const iframe = document.getElementById('pc-screen');
+          iframe.style.display = 'block';
+          iframe.src = data.url + "/vnc.html?autoconnect=true&resize=scale";
+        }
+      });
+  </script>
+</body>
+</html>
